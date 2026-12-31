@@ -1,0 +1,32 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>গেম জোন</title>
+<style>
+:root{--bg:#eef1f6;--ink:#172033;--card:#fff;--go:#00875a;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#1b2030;--ink:#eef1f6;--card:#272e42}}
+body{margin:0;padding:16px;background:var(--bg);color:var(--ink);font-family:system-ui,sans-serif}
+h1{margin:0 0 12px}
+input{width:100%;box-sizing:border-box;padding:12px;border:0;border-radius:8px;background:var(--card);color:var(--ink);font-size:16px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:16px 10px;margin-top:16px}
+a{text-decoration:none;color:inherit}
+.t{aspect-ratio:1;width:100%;object-fit:cover;border-radius:12px;background:var(--card)}
+b{display:block;margin:6px 0;font-size:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+span{display:block;background:var(--go);color:#fff;text-align:center;padding:6px;border-radius:8px;font-size:14px}
+</style></head><body>
+<h1>গেম জোন</h1><input id="q" placeholder="গেম খুঁজুন"><div id="g">লোড হচ্ছে…</div>
+<script>
+let all=[];
+function show(){
+  const k=q.value.toLowerCase();g.textContent='';
+  const list=all.filter(x=>x.name.toLowerCase().includes(k));
+  if(!list.length)g.textContent='কোনো গেম পাওয়া যায়নি';
+  for(const x of list){
+    const a=document.createElement('a'),i=document.createElement('img'),n=document.createElement('b'),s=document.createElement('span');
+    const web=/\.html?$/i.test(x.file);
+    a.href=x.file;a.rel='noopener';if(web)a.target='_blank';else a.download='';
+    i.className='t';i.src=x.image;i.alt='';i.loading='lazy';
+    n.textContent=x.name;s.textContent=web?'খেলুন':'ডাউনলোড';
+    a.append(i,n,s);g.append(a);
+  }
+}
+q.oninput=show;
+fetch('games.json?'+Date.now()).then(r=>r.ok?r.json():[]).then(d=>{all=d;show()}).catch(()=>g.textContent='লোড হয়নি, আবার রিফ্রেশ দিন');
+</script></body></html>
