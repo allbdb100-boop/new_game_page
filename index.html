@@ -12,7 +12,11 @@ b{display:block;margin:6px 0;font-size:14px;overflow:hidden;white-space:nowrap;t
 span{display:block;background:var(--go);color:#fff;text-align:center;padding:6px;border-radius:8px;font-size:14px}
 </style></head><body>
 <h1>গেম জোন</h1><input id="q" placeholder="গেম খুঁজুন"><div id="g">লোড হচ্ছে…</div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
 <script>
+firebase.initializeApp({apiKey:"AIzaSyCc5banRDRU3XinkYRRrZfFXNWC-x9R_Wc",authDomain:"setting-ccce7.firebaseapp.com",databaseURL:"https://setting-ccce7-default-rtdb.firebaseio.com",projectId:"setting-ccce7",appId:"1:363055727638:web:f4f806fafa438301c46137"});
+const ref=firebase.database().ref('games');
 let all=[];
 function show(){
   const k=q.value.toLowerCase();g.textContent='';
@@ -28,5 +32,5 @@ function show(){
   }
 }
 q.oninput=show;
-fetch('games.json?'+Date.now()).then(r=>r.ok?r.json():[]).then(d=>{all=d;show()}).catch(()=>g.textContent='লোড হয়নি, আবার রিফ্রেশ দিন');
+ref.on('value',s=>{all=Object.values(s.val()||{}).reverse();show()},()=>g.textContent='লোড হয়নি, Firebase Rules চেক করুন');
 </script></body></html>
